@@ -1,0 +1,90 @@
+---
+import { Image } from "astro:assets";
+import { AMENITIES, BARBERS, FEATURED_QUOTE, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-navy" id="crew">
+  <div class="container">
+    <div class="crew-grid">
+      <div class="crew-photos reveal">
+        <div class="crew-photo-primary">
+          <Image
+            src={SHOP_IMAGES.barberChairPortrait}
+            alt="Barber Mike in his blue barber jacket standing behind a smiling customer seated in a chair at Hollins Barber Shop"
+            widths={[440, 720, 960]}
+            sizes="(max-width: 1080px) 100vw, 44vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <div class="photo-plaque">
+            <strong>Mike at His Williamson Rd Station</strong>
+            <span>Praised across Roanoke for patient, consistent cuts</span>
+          </div>
+        </div>
+
+        <div class="crew-spotlight-card">
+          <Image
+            src={SHOP_IMAGES.cutTaperFront}
+            alt="Smiling young boy outdoors in front of Hollins Barber Shop showing off a neat tapered haircut"
+            widths={[180, 320]}
+            sizes="112px"
+            format="webp"
+            quality={82}
+            class="crew-spotlight-thumb"
+            loading="lazy"
+          />
+          <div>
+            <strong>Built for Picky Kids &amp; Lifetime Regulars</strong>
+            <p>
+              Whether it’s a child’s first haircut or a regular’s Saturday-morning routine, our barbers
+              take their time and check every detail before the cape comes off.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="crew-copy reveal">
+        <span class="eyebrow eyebrow-brass">Mike &amp; The Veteran Team</span>
+        <h2 class="section-title section-title-light">
+          Good People Who Take Pride in Every Chair
+        </h2>
+        <p class="section-intro section-intro-light">
+          Neighbors who just moved to Hollins and families who’ve sat in our maroon chairs for years
+          say the same thing: everyone behind the clippers enjoys their work, remembers your cut, and
+          treats you like a neighbor.
+        </p>
+
+        <div class="barber-list">
+          {
+            BARBERS.map((barber) => (
+              <article class="barber-card">
+                <div class="barber-card-head">
+                  <h3>{barber.name}</h3>
+                  <span class="barber-role">{barber.role}</span>
+                </div>
+                <p>{barber.highlight}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <blockquote class="crew-pullquote">
+          <p>“{FEATURED_QUOTE.text}”</p>
+          <cite>— {FEATURED_QUOTE.author}, Verified 5-Star Google Review</cite>
+        </blockquote>
+
+        <div class="amenity-grid" aria-label="Shop amenities and accessibility">
+          {
+            AMENITIES.map((item) => (
+              <div class="amenity-chip">
+                <span class="amenity-check" aria-hidden="true">✓</span>
+                <span>{item}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

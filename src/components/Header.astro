@@ -1,0 +1,86 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header" id="site-header">
+  <div class="barber-stripe" aria-hidden="true"></div>
+  <div class="container header-inner">
+    <a href="#top" class="brand-link" aria-label="Hollins Barber Shop home">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="10" fill="#0E1826" stroke="#C09348" stroke-width="2.5"></rect>
+        <rect x="25" y="14" width="14" height="36" rx="7" fill="#F6F1E6"></rect>
+        <path d="M25 24L39 18V24L25 30ZM25 36L39 30V36L25 42Z" fill="#A8282B"></path>
+        <rect x="22" y="11" width="20" height="4.5" rx="2.25" fill="#C09348"></rect>
+        <rect x="22" y="48.5" width="20" height="4.5" rx="2.25" fill="#C09348"></rect>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">{BUSINESS.name}</span>
+        <span class="brand-sub">7545 Williamson Rd · Walk-Ins Only</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <a href="#tradition">Tradition</a>
+      <a href="#services">Services</a>
+      <a href="#crew">The Crew</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit &amp; Hours</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href={BUSINESS.phoneHref} class="header-phone">{BUSINESS.phoneDisplay}</a>
+      <button type="button" class="btn btn-crimson btn-sm js-open-walkin">Walk-In Guide</button>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="drawer-head">
+      <span class="drawer-title">{BUSINESS.name}</span>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="drawer-links" aria-label="Mobile links">
+      <a href="#tradition" data-close-drawer>Take-a-Number Tradition</a>
+      <a href="#services" data-close-drawer>Services &amp; $20 Cuts</a>
+      <a href="#crew" data-close-drawer>Mike &amp; The Crew</a>
+      <a href="#gallery" data-close-drawer>Vintage Shop Gallery</a>
+      <a href="#reviews" data-close-drawer>Google Reviews (4.8★)</a>
+      <a href="#visit" data-close-drawer>Hours &amp; Directions</a>
+    </nav>
+
+    <div class="drawer-meta">
+      <span class="status-pill js-open-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="js-status-text">Tue–Fri 8–5 · Sat 8–12</span>
+      </span>
+      <p class="drawer-note">
+        <strong>Cash Only · Walk-Ins Welcome</strong><br />
+        {BUSINESS.fullAddress}
+      </p>
+      <a href={BUSINESS.phoneHref} class="btn btn-brass">Call {BUSINESS.phoneDisplay}</a>
+      <button type="button" class="btn btn-crimson js-open-walkin" data-close-drawer>
+        Plan Your Walk-In
+      </button>
+    </div>
+  </div>
+</div>

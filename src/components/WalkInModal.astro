@@ -1,0 +1,140 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<div
+  class="modal"
+  id="walkin-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-labelledby="walkin-modal-title"
+>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">Walk-In Only · Cash Only</span>
+        <h2 id="walkin-modal-title">Plan Your Walk-In Visit</h2>
+      </div>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close walk-in planner">
+        &times;
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div id="walkin-form-view">
+        <p class="modal-lead">
+          Hollins Barber Shop runs on our classic wall <strong>Take-a-Number</strong> system—no
+          appointment is needed. Pick your cut and barber preference below for a handy visit card or
+          call the shop at <strong>{BUSINESS.phoneDisplay}</strong>.
+        </p>
+
+        <form id="walkin-form" class="form-grid" novalidate>
+          <div class="field">
+            <label for="wi-service">Cut or Service</label>
+            <select id="wi-service" name="service">
+              <option value="Classic Barber Cut ($20)">Classic Barber Cut ($20 Cash)</option>
+              <option value="Taper & Side-Part Cut ($20)">Taper &amp; Side-Part Cut ($20 Cash)</option>
+              <option value="Flat Top & Regulation Crew (In-Shop Board)">
+                Flat Top &amp; Regulation Crew (In-Shop Board)
+              </option>
+              <option value="Kids’ & Youth Haircut (Family Friendly)">
+                Kids’ &amp; Youth Haircut (Good for Kids)
+              </option>
+              <option value="Beard & Mustache Trim (In-Shop Board)">
+                Beard &amp; Mustache Trim (In-Shop Board)
+              </option>
+              <option value="Bangs & Neck Clean-Up (In-Shop Board)">
+                Bangs &amp; Neck Clean-Up (In-Shop Board)
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="wi-barber">Chair Preference</label>
+            <select id="wi-barber" name="barber">
+              <option value="First Open Chair (Fastest Wait)">First Open Chair (Fastest Wait)</option>
+              <option value="Mike">Mike</option>
+              <option value="Ingrid (Inger)">Ingrid (Inger)</option>
+              <option value="Neil">Neil</option>
+              <option value="Ashley">Ashley</option>
+              <option value="Ed">Ed</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="wi-day">When Are You Dropping By?</label>
+            <select id="wi-day" name="day">
+              <option value="Tuesday – Friday Morning (8:00 AM – 11:30 AM)">
+                Tue–Fri Morning (8:00 AM – 11:30 AM)
+              </option>
+              <option value="Tuesday – Friday Afternoon (11:30 AM – 5:00 PM)">
+                Tue–Fri Afternoon (11:30 AM – 5:00 PM)
+              </option>
+              <option value="Saturday Morning (8:00 AM – 12:00 PM Noon)">
+                Saturday Morning (8:00 AM – 12:00 PM Noon)
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="wi-notes">Optional Style Note (e.g., #2 on sides, scissors on top)</label>
+            <input
+              id="wi-notes"
+              name="notes"
+              type="text"
+              placeholder="Optional reminder for your barber"
+            />
+          </div>
+
+          <div class="modal-checklist">
+            <strong>Quick Walk-In Checklist:</strong>
+            <ul>
+              <li>Bring cash — <strong>$20</strong> for classic cuts (no debit/credit cards).</li>
+              <li>Pull a paper number from the wall dispenser as soon as you walk in.</li>
+              <li>Closed Sunday &amp; Monday; Saturday closes promptly at <strong>12:00 PM</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-crimson">Build Walk-In Card</button>
+            <a href={BUSINESS.phoneHref} class="btn btn-outline-navy">
+              Call {BUSINESS.phoneDisplay}
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <div id="walkin-summary-view" hidden>
+        <div class="ticket-confirm-box">
+          <div class="ticket-confirm-head">
+            <strong>Your Hollins Walk-In Card</strong>
+            <span class="ticket-badge-inline" id="walkin-ticket-num">#36</span>
+          </div>
+          <div class="ticket-summary-rows" id="walkin-summary-details"></div>
+        </div>
+
+        <p class="modal-lead">
+          Reminder: this is a handy visit checklist—pull your real paper number from the wall
+          dispenser when you arrive at <strong>7545 Williamson Rd</strong>.
+        </p>
+
+        <div class="modal-actions">
+          <a
+            href={BUSINESS.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-crimson"
+          >
+            Open Google Maps Directions
+          </a>
+          <a href={BUSINESS.phoneHref} class="btn btn-navy">Call {BUSINESS.phoneDisplay}</a>
+          <button type="button" class="btn btn-outline-navy" id="walkin-reset-btn">
+            Edit Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

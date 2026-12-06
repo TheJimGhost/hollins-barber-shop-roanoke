@@ -1,0 +1,83 @@
+---
+import { SERVICES } from "../data/business";
+---
+
+<section class="section section-linen" id="services">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow">Straightforward Letterboard Menu</span>
+        <h2 class="section-title">Honest Cuts. Honest Cash Prices.</h2>
+        <p class="section-intro">
+          Clean, reliable haircuts for men, seniors, and kids—without inflated salon menus. Classic
+          haircuts are <strong>$20 cash</strong>, and all specialty trims are posted right on our
+          letterboard inside the shop.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter barbershop services">
+        <button
+          type="button"
+          class="filter-pill is-active"
+          data-service-filter="all"
+          role="tab"
+          aria-selected="true"
+        >
+          All Services
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-service-filter="cuts"
+          role="tab"
+          aria-selected="false"
+        >
+          Classic Cuts
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-service-filter="grooming"
+          role="tab"
+          aria-selected="false"
+        >
+          Beard &amp; Tidy
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-service-filter="family"
+          role="tab"
+          aria-selected="false"
+        >
+          Kids &amp; Family
+        </button>
+      </div>
+    </div>
+
+    <div class="services-grid" id="services-grid">
+      {
+        SERVICES.map((srv) => (
+          <article class="service-card reveal" data-category={srv.category}>
+            <div class="service-top">
+              <span class="service-tag">{srv.tag}</span>
+              <span class="service-price">{srv.price}</span>
+            </div>
+            <h3>{srv.name}</h3>
+            <p class="service-desc">{srv.description}</p>
+            <div class="service-foot">
+              <span class="service-note">{srv.note}</span>
+              <button
+                type="button"
+                class="service-action js-open-walkin"
+                data-service={`${srv.name} (${srv.price})`}
+              >
+                Walk-In Info →
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<footer class="site-footer">
+  <div class="barber-stripe barber-stripe-thin" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand-link">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="10" fill="#152336" stroke="#C09348" stroke-width="2.5"></rect>
+            <rect x="25" y="14" width="14" height="36" rx="7" fill="#F6F1E6"></rect>
+            <path d="M25 24L39 18V24L25 30ZM25 36L39 30V36L25 42Z" fill="#A8282B"></path>
+            <rect x="22" y="11" width="20" height="4.5" rx="2.25" fill="#C09348"></rect>
+            <rect x="22" y="48.5" width="20" height="4.5" rx="2.25" fill="#C09348"></rect>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">{BUSINESS.name}</span>
+            <span class="brand-sub">Classic Neighborhood Barbershop</span>
+          </span>
+        </a>
+        <p class="footer-brand-desc">
+          Old-school “Take a Number” walk-in haircuts, $20 cash-only classic cuts, and five vintage
+          maroon leather chairs serving Hollins and Roanoke families Tuesday through Saturday.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Shop Sections</h3>
+        <ul class="footer-links">
+          <li><a href="#tradition">Take-a-Number Tradition</a></li>
+          <li><a href="#services">Services &amp; $20 Cuts</a></li>
+          <li><a href="#crew">Mike &amp; Veteran Crew</a></li>
+          <li><a href="#gallery">Vintage Shop Gallery</a></li>
+          <li><a href="#reviews">4.8★ Google Reviews</a></li>
+          <li><a href="#visit">Hours &amp; Directions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Visit &amp; Hours</h3>
+        <ul class="footer-contact-list">
+          <li>{BUSINESS.fullAddress}</li>
+          <li>
+            Phone: <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+          </li>
+          <li>Tue–Fri: 8:00 AM – 5:00 PM</li>
+          <li>Saturday: 8:00 AM – 12:00 PM</li>
+          <li>Sun &amp; Mon: Closed</li>
+          <li>Cash Only · Walk-Ins Welcome</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        &copy; <span id="copyright-year">2026</span> {BUSINESS.legalName} · All Rights Reserved.
+      </span>
+      <span>7545 Williamson Rd, Roanoke, VA 24019 · Plus Code 83X2+7C</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky-bar" aria-label="Quick Mobile Actions">
+  <a href={BUSINESS.phoneHref} class="mobile-sticky-btn">Call Shop</a>
+  <a
+    href={BUSINESS.directionsUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mobile-sticky-btn"
+  >
+    Directions
+  </a>
+  <button type="button" class="mobile-sticky-btn mobile-sticky-btn-primary js-open-walkin">
+    Walk-In Info
+  </button>
+</div>

@@ -1,0 +1,102 @@
+---
+import { getImage, Image } from "astro:assets";
+import { GALLERY_PHOTOS } from "../data/business";
+
+const preparedPhotos = await Promise.all(
+  GALLERY_PHOTOS.map(async (photo) => {
+    const full = await getImage({
+      src: photo.image,
+      width: 1400,
+      format: "webp",
+      quality: 84,
+    });
+    return {
+      ...photo,
+      lightboxSrc: full.src,
+    };
+  })
+);
+---
+
+<section class="section section-cream" id="gallery">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow">Inside 7545 Williamson Rd</span>
+        <h2 class="section-title">Vintage Shop &amp; Chair Gallery</h2>
+        <p class="section-intro">
+          Real photos of our red-brick storefront, five vintage maroon leather chairs, barbers at work,
+          and fresh cuts stepping right out onto Williamson Road. Click any photo to inspect full size.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter shop gallery">
+        <button
+          type="button"
+          class="filter-pill is-active"
+          data-gallery-filter="all"
+          role="tab"
+          aria-selected="true"
+        >
+          All (9)
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-gallery-filter="chairs"
+          role="tab"
+          aria-selected="false"
+        >
+          The Chairs
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-gallery-filter="crew"
+          role="tab"
+          aria-selected="false"
+        >
+          Cuts &amp; Crew
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-gallery-filter="storefront"
+          role="tab"
+          aria-selected="false"
+        >
+          Storefront
+        </button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      {
+        preparedPhotos.map((photo) => (
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-cat={photo.category}
+            data-full={photo.lightboxSrc}
+            data-caption={photo.caption}
+            aria-label={`View larger photo: ${photo.label}`}
+          >
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              widths={[400, 640]}
+              sizes="(max-width: 720px) 100vw, 33vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+            />
+            <span class="gallery-caption">
+              <span>{photo.label}</span>
+              <span class="gallery-zoom-hint">View</span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>

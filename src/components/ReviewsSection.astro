@@ -1,0 +1,57 @@
+---
+import { BUSINESS, REVIEWS } from "../data/business";
+---
+
+<section class="section section-navy" id="reviews">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-brass">Verified Neighborhood Reviews</span>
+        <h2 class="section-title section-title-light">
+          4.8 Stars Across 160 Roanoke Reviews
+        </h2>
+        <p class="section-intro section-intro-light">
+          Word of mouth on Williamson Road says it better than any advertisement—read what local
+          regulars, families, and newcomers say about sitting in our chairs.
+        </p>
+      </div>
+
+      <div class="reviews-score-card" aria-label={`Rated ${BUSINESS.rating} out of 5 across ${BUSINESS.reviewCount} Google reviews`}>
+        <span class="score-big">{BUSINESS.rating}</span>
+        <div>
+          <div class="stars-row" aria-hidden="true">★★★★★</div>
+          <span class="score-meta">{BUSINESS.reviewCount} verified Google reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        REVIEWS.map((review) => (
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="review-tag">{review.tag}</span>
+            </div>
+            <p class="review-text">“{review.text}”</p>
+            <div class="review-author">
+              <strong>{review.author}</strong>
+              <span>Google Review</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="reviews-footer-cta reveal">
+      <a
+        href={BUSINESS.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-brass"
+      >
+        Read All {BUSINESS.reviewCount} Reviews on Google Maps →
+      </a>
+    </div>
+  </div>
+</section>

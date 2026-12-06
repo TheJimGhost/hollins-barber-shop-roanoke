@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <Image
+      src={SHOP_IMAGES.exteriorParkingLot}
+      alt=""
+      widths={[960, 1440]}
+      sizes="100vw"
+      format="webp"
+      quality={75}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-badges">
+        <span class="status-pill js-open-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="js-status-text">Tue–Fri 8 AM–5 PM · Sat 8 AM–12 PM</span>
+        </span>
+        <span class="heritage-pill">Hollins · Roanoke, VA</span>
+      </div>
+
+      <h1 class="hero-title">
+        Take a Number.<br /><em>Pull Up a Classic Chair.</em>
+      </h1>
+
+      <p class="hero-lead">
+        No apps, no frills, and no rushed blends. Step through the 7545 glass door on Williamson Road,
+        pull a paper number off the wall, and get an honest <strong>$20 cash-only haircut</strong> from
+        Mike and our veteran five-chair crew.
+      </p>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-crimson js-open-walkin">Plan Your Walk-In</button>
+        <a
+          href={BUSINESS.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-brass"
+        >
+          Directions to 7545 Williamson Rd
+        </a>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light">
+          Call {BUSINESS.phoneDisplay}
+        </a>
+      </div>
+
+      <div class="hero-proof-bar" aria-label="Shop Highlights">
+        <div class="proof-cell">
+          <span class="proof-label">Google Rating</span>
+          <span class="proof-val">{BUSINESS.rating} ★ ({BUSINESS.reviewCount} Reviews)</span>
+          <span class="proof-sub">Trusted by Hollins families</span>
+        </div>
+        <div class="proof-cell">
+          <span class="proof-label">Honest Pricing</span>
+          <span class="proof-val">{BUSINESS.classicCutPrice} Classic Cut</span>
+          <span class="proof-sub">Cash only · No card fees</span>
+        </div>
+        <div class="proof-cell">
+          <span class="proof-label">Shop Hours</span>
+          <span class="proof-val">Tue–Fri 8–5 · Sat 8–12</span>
+          <span class="proof-sub">Closed Sun &amp; Mon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-showcase">
+      <div class="ticket-stub" aria-label="Old-school walk-in take a number ticket badge">
+        <span class="ticket-kicker">Walk-In Tradition</span>
+        <span class="ticket-number">NO. 36</span>
+        <span class="ticket-foot">No Appt Needed</span>
+      </div>
+
+      <div class="hero-frame">
+        <div class="hero-frame-inner">
+          <Image
+            src={SHOP_IMAGES.interiorFiveChairs}
+            alt="Five vintage maroon leather and chrome barber chairs lined up inside Hollins Barber Shop on Williamson Rd in Roanoke, VA"
+            widths={[480, 760, 1000]}
+            sizes="(max-width: 1080px) 100vw, 44vw"
+            format="webp"
+            quality={84}
+            loading="eager"
+          />
+          <div class="hero-frame-caption">
+            <div>
+              <strong>Five Vintage Maroon Chairs</strong>
+              <span>Classic porcelain sinks, red-matted prints &amp; real barbershop craft</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,114 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, HOURS_ROWS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-cream" id="visit">
+  <div class="container">
+    <div class="visit-grid">
+      <div class="visit-info reveal">
+        <span class="eyebrow">Location &amp; Live Hours</span>
+        <h2 class="section-title">Visit Us on Williamson Road</h2>
+        <p class="section-intro">
+          Pull straight into our free front parking lot in Hollins—look for the rotating barber pole,
+          two wooden benches under the awning, and the yellow wheelchair-accessible curb ramp.
+        </p>
+
+        <div class="visit-cards">
+          <div class="visit-info-box">
+            <h3>Address &amp; Parking</h3>
+            <p class="visit-address">
+              {BUSINESS.legalName}<br />
+              {BUSINESS.street}<br />
+              {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+            </p>
+            <p class="visit-note">
+              Free on-site parking · Accessible entrance &amp; restroom · Plus Code 83X2+7C
+            </p>
+          </div>
+
+          <div class="visit-info-box">
+            <h3>Shop Phone &amp; Policy</h3>
+            <p class="visit-phone">
+              <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+            </p>
+            <p class="visit-note">
+              <strong>Walk-Ins Only:</strong> Take a number on the wall.<br />
+              <strong>Cash Only:</strong> $20 classic cuts (no debit/credit).
+            </p>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-card-head">
+            <h3>Hours of Operation</h3>
+            <span class="status-pill status-pill-light js-open-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="js-status-text">Tue–Fri 8–5 · Sat 8–12</span>
+            </span>
+          </div>
+
+          <dl class="hours-list" id="hours-list">
+            {
+              HOURS_ROWS.map((row) => (
+                <div
+                  class:list={["hours-row", { "is-closed-day": row.closed }]}
+                  data-day={row.dayIndex}
+                >
+                  <dt>{row.label}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="visit-cta-row">
+          <a
+            href={BUSINESS.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-crimson"
+          >
+            Get Google Maps Directions
+          </a>
+          <button type="button" class="btn btn-outline-navy js-open-walkin">
+            Walk-In Checklist
+          </button>
+        </div>
+      </div>
+
+      <div class="visit-map-col reveal">
+        <div class="map-frame">
+          <iframe
+            title={`Hollins Barber Shop map at ${BUSINESS.fullAddress}`}
+            src={BUSINESS.osmEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+
+        <div class="map-landmark-card">
+          <Image
+            src={SHOP_IMAGES.storefrontExterior}
+            alt="Hollins Barber Shop brick storefront, barber pole, wooden benches, and yellow accessible curb ramp"
+            widths={[168, 320]}
+            sizes="84px"
+            format="webp"
+            quality={82}
+            class="map-thumb"
+            loading="lazy"
+          />
+          <div>
+            <strong>Look for the Brick Storefront &amp; Wooden Benches</strong>
+            <p>
+              Right on Williamson Rd in Hollins near Enterprise Rent-A-Car, with level curb-ramp access
+              straight to the 7545 glass door.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

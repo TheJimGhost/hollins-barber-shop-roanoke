@@ -1,0 +1,45 @@
+---
+import { BUSINESS, TRADITION_PILLARS } from "../data/business";
+---
+
+<section class="section section-cream" id="tradition">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Old-School Way</span>
+      <h2 class="section-title">How a Visit Works at Hollins Barber Shop</h2>
+      <p class="section-intro">
+        We still run the shop the way a neighborhood barbershop ought to be run: walk right in, grab a
+        number from the wall, enjoy friendly Roanoke conversation, and leave with a clean cut at a fair
+        cash price.
+      </p>
+    </div>
+
+    <div class="tradition-grid">
+      {
+        TRADITION_PILLARS.map((pillar) => (
+          <article class="tradition-card reveal">
+            <span class="tradition-num" aria-hidden="true">{pillar.number}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="cash-notice-banner reveal" role="note" aria-label="Cash-only and hours reminder">
+      <div class="cash-notice-copy">
+        <span class="cash-notice-tag">Before You Stop By</span>
+        <h3>Cash Only ($20 Classic Cuts) · Walk-Ins Only Tue–Sat</h3>
+        <p>
+          We do not accept debit or credit cards—so please swing by the ATM before taking your number.
+          Watch our hours closely: we’re open <strong>Tuesday–Friday 8:00 AM–5:00 PM</strong> and
+          <strong>Saturday 8:00 AM–12:00 PM</strong> (Closed Sunday &amp; Monday).
+        </p>
+      </div>
+      <div class="visit-cta-row">
+        <button type="button" class="btn btn-brass js-open-walkin">Walk-In Checklist</button>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light">Call {BUSINESS.phoneDisplay}</a>
+      </div>
+    </div>
+  </div>
+</section>
